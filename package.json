@@ -1,0 +1,19 @@
+{
+  "name": "login-lab",
+  "version": "1.0.0",
+  "description": "An own OpenID Connect provider and client, a playground that shows every redirect and token, and seven attacks that work until one defence is switched on.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "types": "tsc --noEmit",
+    "build": "node tools/build.mjs",
+    "start": "node src/server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

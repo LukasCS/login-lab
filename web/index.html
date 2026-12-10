@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login Lab: watch a sign-in, then break it</title>
+    <meta name="description" content="An OpenID Connect provider and app running in your browser: every redirect and token shown, and seven attacks that work until one defence is switched on." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#flow">Skip to the lab</a>
+    <header class="top">
+      <p class="eyebrow">OAuth 2.0 and OpenID Connect</p>
+      <h1>Login Lab</h1>
+      <p class="lead">
+        “Sign in with …” is a short conversation between three parties. This page runs all three in your browser: a provider that knows the people, an app that trusts it, and Ana’s browser between them. Watch one sign-in message by message. Then switch
+        defences off and let Mallory try seven attacks.
+      </p>
+      <p class="soft">Nothing here is recorded. The provider signs real tokens with a key made when you opened the page, and every attack runs against the switches as you set them. <a href="https://github.com/LukasCS/login-lab">The code</a></p>
+    </header>
+
+    <main>
+      <section id="flow" aria-labelledby="flow-title">
+        <h2 id="flow-title"><span class="n">1</span> A sign-in, message by message</h2>
+        <p>Ana opens the app “Lab Notes” and presses “Sign in”. The app never sees her password: it gets a code, swaps it for tokens, and checks the ID token.</p>
+        <button type="button" id="run-flow" class="go">Run the sign-in</button>
+        <div id="flow-out" class="out" aria-live="polite"></div>
+      </section>
+
+      <section id="defences" aria-labelledby="defences-title">
+        <h2 id="defences-title"><span class="n">2</span> Nine defences</h2>
+        <p>Each switch is one check in the code of the app or the provider. All on is how it should be built. Switch some off, then run the attacks below.</p>
+        <p class="row"><button type="button" id="all-on" class="quiet">All on</button> <button type="button" id="all-off" class="quiet">All off</button> <span id="count" class="soft" role="status"></span></p>
+        <div class="sides">
+          <fieldset id="side-app"><legend>In the app</legend></fieldset>
+          <fieldset id="side-provider"><legend>In the provider</legend></fieldset>
+        </div>
+      </section>
+
+      <section id="attacks" aria-labelledby="attacks-title">
+        <h2 id="attacks-title"><span class="n">3</span> Seven attacks</h2>
+        <p class="row"><button type="button" id="run-all" class="go">Run all seven</button> <span id="score" class="soft" role="status"></span></p>
+        <div id="attack-list" class="cards"></div>
+      </section>
+
+      <section id="table" aria-labelledby="table-title">
+        <h2 id="table-title"><span class="n">4</span> Which defence stops which attack</h2>
+        <p>Every attack is run against every defence alone, with the other eight off: 63 runs, plus each attack with nothing and with everything.</p>
+        <button type="button" id="run-table" class="go">Work it out</button>
+        <div id="table-out" class="out" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>The same provider and app also run as real servers on real sockets: <code>node src/server.ts</code>. Built from RFC 6749, RFC 7636, RFC 9700 and OpenID Connect Core 1.0.</p>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
